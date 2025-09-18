@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Counselor Dashboard{% endblock %}
+
+{% block top_bar %}
+    <div class="notifications">Notifications</div>
+    <div class="profile">Profile</div>
+    <div class="availability">Availability Status</div>
+{% endblock %}
+
+{% block main_content %}
+    <div class="dashboard-panels">
+        <section class="appointments">
+            <h2>Appointments</h2>
+            <div class="schedule">
+                <h3>Today's Schedule</h3>
+                <ul>
+                    {% for appt in appointments %}
+                    <li>{{ appt.time }} - {{ appt.client }}</li>
+                    {% empty %}
+                    <li>No appointments today</li>
+                    {% endfor %}
+                </ul>
+                <button>View Full Schedule</button>
+            </div>
+        </section>
+        
+        <section class="my-clients">
+            <h2>My Clients</h2>
+            <div class="client-list">
+                {% for client in clients %}
+                <div class="client-card">
+                    <h3>{{ client.name }}</h3>
+                    <p>Last session: {{ client.last_session }}</p>
+                    <button>View Profile</button>
+                </div>
+                {% empty %}
+                <p>No clients assigned</p>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <section class="messages">
+            <h2>Messages</h2>
+            <div class="message-list">
+                {% for message in messages %}
+                <div class="message">
+                    <strong>{{ message.sender }}:</strong>
+                    <p>{{ message.preview }}</p>
+                    <small>{{ message.time }}</small>
+                </div>
+                {% empty %}
+                <p>No messages</p>
+                {% endfor %}
+                <button>View All Messages</button>
+            </div>
+        </section>
+        
+        <section class="reports">
+            <h2>Reports/Notes</h2>
+            <div class="reports">
+                <h3>Recent Reports</h3>
+                <ul>
+                    {% for report in reports %}
+                    <li>{{ report.client }} - {{ report.date }}</li>
+                    {% empty %}
+                    <li>No reports</li>
+                    {% endfor %}
+                </ul>
+                <button>Create New Report</button>
+            </div>
+        </section>
+        
+        <section class="payments">
+            <h2>Payments</h2>
+            <div class="earnings">
+                <h3>Earnings</h3>
+                <p>Total: ${{ earnings }}</p>
+                <button>View Payment History</button>
+                <button>Manage Payout Settings</button>
+            </div>
+        </section>
+    </div>
+{% endblock %}

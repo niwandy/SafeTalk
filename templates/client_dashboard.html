@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Client Dashboard{% endblock %}
+
+{% block top_bar %}
+    <div class="notifications">Notifications</div>
+    <div class="profile">Profile</div>
+{% endblock %}
+
+{% block main_content %}
+    <div class="dashboard-panels">
+        <section class="my-sessions">
+            <h2>My Sessions</h2>
+            <div class="upcoming">
+                <h3>Upcoming Appointments</h3>
+                <ul>
+                    {% for session in upcoming_sessions %}
+                    <li>{{ session.date }} with {{ session.counselor }}</li>
+                    {% empty %}
+                    <li>No upcoming sessions</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="history">
+                <h3>Session History</h3>
+                <ul>
+                    {% for session in session_history %}
+                    <li>{{ session.date }} - {{ session.counselor }}</li>
+                    {% empty %}
+                    <li>No session history</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        
+        <section class="find-counselor">
+            <h2>Find a Counselor</h2>
+            <div class="counselor-list">
+                {% for counselor in available_counselors %}
+                <div class="counselor-card">
+                    <h3>{{ counselor.name }}</h3>
+                    <p>Specialty: {{ counselor.specialty }}</p>
+                    <p>Availability: {{ counselor.availability }}</p>
+                    <button>Book Appointment</button>
+                </div>
+                {% empty %}
+                <p>No counselors available</p>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <section class="community-support">
+            <h2>Community Support</h2>
+            <div class="groups">
+                <h3>Active Groups</h3>
+                <ul>
+                    {% for group in community_groups %}
+                    <li>{{ group.name }} - {{ group.topic }}</li>
+                    {% empty %}
+                    <li>No active groups</li>
+                    {% endfor %}
+                </ul>
+                <button>Join a Group</button>
+            </div>
+        </section>
+        
+        <section class="resources">
+            <h2>Resources</h2>
+            <div class="resource-list">
+                {% for resource in resources %}
+                <div class="resource-card">
+                    <h3>{{ resource.title }}</h3>
+                    <p>{{ resource.description }}</p>
+                    <a href="{{ resource.link }}">Read More</a>
+                </div>
+                {% empty %}
+                <p>No resources available</p>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <section class="payments">
+            <h2>Payments/Subscription</h2>
+            <div class="subscription-info">
+                <h3>Your Subscription</h3>
+                <p>Status: {{ subscription_status }}</p>
+                <button>Manage Subscription</button>
+                <button>Payment History</button>
+            </div>
+        </section>
+    </div>
+{% endblock %}

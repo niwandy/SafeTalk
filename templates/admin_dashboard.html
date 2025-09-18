@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block top_bar %}
+    <div class="notifications">Notifications</div>
+    <div class="profile">Profile</div>
+    <div class="admin-roles">Admin Roles</div>
+{% endblock %}
+
+{% block main_content %}
+    <div class="dashboard-panels">
+        <section class="user-management">
+            <h2>User Management</h2>
+            <div class="approval-list">
+                <h3>Pending Approvals</h3>
+                <ul>
+                    {% for approval in pending_approvals %}
+                    <li>
+                        {{ approval.name }} ({{ approval.type }})
+                        <button>Approve</button>
+                        <button>Reject</button>
+                    </li>
+                    {% empty %}
+                    <li>No pending approvals</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        
+        <section class="appointments-monitoring">
+            <h2>Appointments Monitoring</h2>
+            <div class="sessions">
+                <h3>Active Sessions</h3>
+                <ul>
+                    {% for session in active_sessions %}
+                    <li>
+                        {{ session.counselor }} with {{ session.client }}
+                        <button>Monitor</button>
+                        <button>Intervene</button>
+                    </li>
+                    {% empty %}
+                    <li>No active sessions</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        
+        <section class="community-moderation">
+            <h2>Community Moderation</h2>
+            <div class="moderation">
+                <h3>Flagged Content</h3>
+                <ul>
+                    {% for item in flagged_content %}
+                    <li>
+                        {{ item.type }}: {{ item.content }}
+                        <button>Review</button>
+                        <button>Remove</button>
+                    </li>
+                    {% empty %}
+                    <li>No flagged content</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        
+        <section class="reports-analytics">
+            <h2>Reports & Analytics</h2>
+            <div class="analytics">
+                <h3>Platform Analytics</h3>
+                <div class="metrics">
+                    <div>Users: {{ platform_metrics.users }}</div>
+                    <div>Sessions: {{ platform_metrics.sessions }}</div>
+                    <div>Engagement: {{ platform_metrics.engagement }}</div>
+                </div>
+                <button>Generate Report</button>
+            </div>
+        </section>
+        
+        <section class="payments-billing">
+            <h2>Payments & Billing</h2>
+            <div class="finance">
+                <h3>Financial Summary</h3>
+                <div class="summary">
+                    <div>Revenue: ${{ financials.revenue }}</div>
+                    <div>Payouts: ${{ financials.payouts }}</div>
+                    <div>Profit: ${{ financials.profit }}</div>
+                </div>
+                <button>View Financial Details</button>
+            </div>
+        </section>
+        
+        <section class="content-management">
+            <h2>Content Management</h2>
+            <div class="resources">
+                <h3>Content Resources</h3>
+                <ul>
+                    {% for resource in content_resources %}
+                    <li>
+                        {{ resource.title }}
+                        <button>Edit</button>
+                        <button>Update</button>
+                    </li>
+                    {% empty %}
+                    <li>No resources</li>
+                    {% endfor %}
+                </ul>
+                <button>Add New Resource</button>
+            </div>
+        </section>
+    </div>
+{% endblock %}
